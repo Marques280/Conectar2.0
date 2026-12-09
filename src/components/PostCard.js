@@ -2,183 +2,153 @@
 import React from 'react';
 
 import {
-  View,
+  Card,
   Text,
-  StyleSheet,
-  TouchableOpacity
-} from 'react-native';
+  IconButton,
+  Chip,
+} from 'react-native-paper';
 
-export default function PostCard({ post, isSaved, onToggleSave }) {
+import { StyleSheet, View } from 'react-native';
+
+export default function PostCard({
+  post,
+  isSaved,
+  onToggleSave,
+}) {
   return (
-    <View style={styles.card}>
-      <View style={styles.top}>
-        <View style={styles.avatar}>
-          <Text style={styles.avatarText}>
-            {String(post.userId).slice(0, 1)}
-          </Text>
-        </View>
-
-        <View style={styles.userInfo}>
-          <Text style={styles.userName}>
-            Usuário {post.userId}
-          </Text>
-          <Text style={styles.date}>
-            Publicação #{post.id}
-          </Text>
-        </View>
-
-        <TouchableOpacity
-          style={styles.favoriteButton}
-          onPress={onToggleSave}
-          activeOpacity={0.7}
-        >
-          <Text style={[
-            styles.favoriteIcon,
-            isSaved && styles.favoriteActive
-          ]}>
-            {isSaved ? '★' : '☆'}
-          </Text>
-        </TouchableOpacity>
-      </View>
-
-      <Text style={styles.title}>
-        {post.title}
-      </Text>
-
-      <Text style={styles.body}>
-        {post.body}
-      </Text>
-
-      <View style={styles.footer}>
-        <View style={styles.categoryBadge}>
-          <Text style={styles.category}>
+    <Card style={styles.card} mode="elevated">
+      <Card.Content>
+        <View style={styles.topRow}>
+          <Chip
+            compact
+            style={styles.category}
+            textStyle={styles.categoryText}
+          >
             PUBLICAÇÃO
-          </Text>
+          </Chip>
+
+          <IconButton
+            icon={isSaved ? 'star' : 'star-outline'}
+            iconColor={isSaved ? '#F5A623' : '#8493A8'}
+            size={25}
+            onPress={onToggleSave}
+            accessibilityLabel={
+              isSaved
+                ? 'Remover dos favoritos'
+                : 'Adicionar aos favoritos'
+            }
+          />
         </View>
 
-        <Text style={styles.readMore}>
-          Connecta
+        <Text
+          variant="titleMedium"
+          style={styles.title}
+        >
+          {post.title}
         </Text>
-      </View>
-    </View>
+
+        <Text
+          variant="bodyMedium"
+          style={styles.body}
+        >
+          {post.body}
+        </Text>
+
+        <View style={styles.footer}>
+          <View style={styles.author}>
+            <View style={styles.avatar}>
+              <Text style={styles.avatarText}>C</Text>
+            </View>
+
+            <Text variant="labelMedium" style={styles.authorName}>
+              Comunidade Connecta
+            </Text>
+          </View>
+
+          <Text variant="labelSmall" style={styles.postId}>
+            #{post.id}
+          </Text>
+        </View>
+      </Card.Content>
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
     backgroundColor: '#FFFFFF',
-    padding: 20,
     borderRadius: 18,
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: '#E1E8F2',
-    borderLeftWidth: 4,
-    borderLeftColor: '#3978F6',
-    shadowColor: '#172B4D',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.06,
-    shadowRadius: 10,
+    marginBottom: 15,
     elevation: 2,
   },
 
-  top: {
+  topRow: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 20,
+    marginBottom: 8,
   },
 
-  avatar: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    backgroundColor: '#E5EEFF',
-    justifyContent: 'center',
-    alignItems: 'center',
+  category: {
+    backgroundColor: '#EAF1FF',
+    borderRadius: 8,
   },
 
-  avatarText: {
+  categoryText: {
     color: '#3978F6',
-    fontSize: 17,
+    fontSize: 9,
     fontWeight: '800',
-  },
-
-  userInfo: {
-    flex: 1,
-    marginLeft: 12,
-  },
-
-  userName: {
-    color: '#172B4D',
-    fontSize: 14,
-    fontWeight: '700',
-  },
-
-  date: {
-    color: '#8493A8',
-    fontSize: 12,
-    marginTop: 3,
-  },
-
-  favoriteButton: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
-    backgroundColor: '#F1F5FB',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  favoriteIcon: {
-    fontSize: 26,
-    color: '#8493A8',
-  },
-
-  favoriteActive: {
-    color: '#F5A623',
+    letterSpacing: 0.8,
   },
 
   title: {
-    fontSize: 18,
-    fontWeight: '700',
     color: '#172B4D',
-    lineHeight: 26,
-    marginBottom: 10,
+    fontWeight: '800',
+    lineHeight: 24,
+    marginBottom: 9,
     textTransform: 'capitalize',
   },
 
   body: {
-    fontSize: 14,
     color: '#60728A',
-    lineHeight: 23,
+    lineHeight: 22,
   },
 
   footer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 20,
-    paddingTop: 14,
     borderTopWidth: 1,
     borderTopColor: '#EDF1F7',
+    marginTop: 18,
+    paddingTop: 13,
   },
 
-  categoryBadge: {
-    backgroundColor: '#EAF1FF',
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-    borderRadius: 8,
+  author: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 
-  category: {
-    fontSize: 10,
+  avatar: {
+    width: 27,
+    height: 27,
+    borderRadius: 9,
+    backgroundColor: '#635BDB',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  avatarText: {
+    color: '#FFFFFF',
     fontWeight: '800',
-    color: '#3978F6',
-    letterSpacing: 1,
   },
 
-  readMore: {
-    fontSize: 12,
-    color: '#635BDB',
-    fontWeight: '700',
+  authorName: {
+    color: '#60728A',
+    marginLeft: 8,
+  },
+
+  postId: {
+    color: '#8493A8',
   },
 });
